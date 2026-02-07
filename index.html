@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pickleball Match Scoresheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* HEADER SECTION */
+        .header {
+            background-color: #1a237e;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .header-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.95em;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1a237e;
+            box-shadow: 0 0 5px rgba(26, 35, 126, 0.3);
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .radio-item,
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .radio-item input[type="radio"],
+        .checkbox-item input[type="checkbox"] {
+            cursor: pointer;
+        }
+
+        .radio-item label,
+        .checkbox-item label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        /* MAIN CONTENT */
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            border-left: 4px solid #1a237e;
+        }
+
+        .section h2 {
+            color: #1a237e;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            color: #1a237e;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        /* TEAM CARDS */
+        .teams-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .team-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-card h3 {
+            color: #1a237e;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1a237e;
+        }
+
+        .team-card.team-a {
+            border-top: 4px solid #1976d2;
+        }
+
+        .team-card.team-b {
+            border-top: 4px solid #d32f2f;
+        }
+
+        /* GAME SUMMARY TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        thead {
+            background-color: #1a237e;
+            color: white;
+        }
+
+        th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tbody tr:nth-child(odd) {
+            background-color: #f5f5f5;
+        }
+
+        tbody tr:hover {
+            background-color: #eeeeee;
+        }
+
+        td input[type="number"],
+        td input[type="text"],
+        td select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+
+        td input[type="number"]:focus,
+        td input[type="text"]:focus,
+        td select:focus {
+            outline: none;
+            border-color: #1a237e;
+            box-shadow: 0 0 5px rgba(26, 35, 126, 0.3);
+        }
+
+        /* SCORE TRACKING */
+        .score-grid {
+            display: grid;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .game-score-tracker {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-score-tracker h4 {
+            color: #1a237e;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .score-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .team-label {
+            width: 100px;
+            font-weight: 600;
+            color: #1a237e;
+            min-width: 100px;
+        }
+
+        .score-boxes {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .score-box {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #1a237e;
+            background-color: white;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85em;
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+
+        .score-box:hover {
+            background-color: #f0f0f0;
+            transform: scale(1.05);
+        }
+
+        .score-box.active {
+            background-color: #4caf50;
+            color: white;
+            border-color: #388e3c;
+        }
+
+        /* BUTTONS */
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #1a237e;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #1565c0;
+        }
+
+        button.secondary {
+            background-color: #757575;
+        }
+
+        button.secondary:hover {
+            background-color: #616161;
+        }
+
+        button.add-row {
+            padding: 6px 12px;
+            font-size: 0.85em;
+            background-color: #4caf50;
+            margin-top: 10px;
+        }
+
+        button.add-row:hover {
+            background-color: #388e3c;
+        }
+
+        /* MATCH SUMMARY */
+        .match-summary {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .match-summary h3 {
+            color: #1a237e;
+            margin-bottom: 10px;
+        }
+
+        .match-winner {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1976d2;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: #f5f5f5;
+            padding: 30px;
+            border-top: 2px solid #1a237e;
+            text-align: center;
+        }
+
+        .quick-reference {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .quick-reference strong {
+            color: #1a237e;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .header-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .teams-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .score-box {
+                width: 32px;
+                height: 32px;
+                font-size: 0.8em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .score-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            table {
+                font-size: 0.85em;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            body {
+                padding: 0;
+                background-color: white;
+            }
+
+            .container {
+                max-width: 100%;
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .button-group,
+            button {
+                display: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .team-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            table {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .score-box.active::after {
+                content: '✓';
+                color: white;
+                font-weight: bold;
+            }
+
+            @page {
+                margin: 0.5in;
+                size: A4 landscape;
+            }
+        }
+
+        /* UTILITY */
+        .info-text {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #ddd;
+            margin: 20px 0;
+        }
+
+        .success-message {
+            background-color: #c8e6c9;
+            color: #2e7d32;
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>PICKLEBALL MATCH SCORESHEET</h1>
+            
+            <div class="header-grid">
+                <div class="form-group">
+                    <label for="eventName">Event Name</label>
+                    <input type="text" id="eventName" placeholder="e.g., Regional Championship">
+                </div>
+                
+                <div class="form-group">
+                    <label for="venue">Venue</label>
+                    <input type="text" id="venue" placeholder="e.g., Sports Complex">
+                </div>
+                
+                <div class="form-group">
+                    <label for="court">Court #</label>
+                    <input type="text" id="court" placeholder="e.g., 1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="matchDate">Date</label>
+                    <input type="date" id="matchDate">
+                </div>
+                
+                <div class="form-group">
+                    <label for="startTime">Start Time</label>
+                    <input type="time" id="startTime">
+                </div>
+                
+                <div class="form-group">
+                    <label for="endTime">End Time</label>
+                    <input type="time" id="endTime">
+                </div>
+            </div>
+
+            <div class="header-grid">
+                <div class="form-group">
+                    <label for="division">Division</label>
+                    <select id="division">
+                        <option value="">-- Select --</option>
+                        <option value="Men">Men</option>
+                        <option value="Women">Women</option>
+                        <option value="Mixed">Mixed</option>
+                        <option value="Open">Open</option>
+                        <option value="Senior">Senior</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="round">Round</label>
+                    <select id="round">
+                        <option value="">-- Select --</option>
+                        <option value="Pool">Pool</option>
+                        <option value="QF">Quarterfinal (QF)</option>
+                        <option value="SF">Semifinal (SF)</option>
+                        <option value="Final">Final</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Format</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="format11" name="format" value="Single to 11">
+                            <label for="format11">Single to 11</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="formatBest" name="format" value="Best of 3">
+                            <label for="formatBest">Best of 3</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Type</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="typeSingles" name="type" value="Singles">
+                            <label for="typeSingles">Singles</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="typeDoubles" name="type" value="Doubles">
+                            <label for="typeDoubles">Doubles</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="header-grid">
+                <div class="form-group">
+                    <label for="referee">Referee</label>
+                    <input type="text" id="referee" placeholder="Name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="lineJudge1">Line Judge 1</label>
+                    <input type="text" id="lineJudge1" placeholder="Name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="lineJudge2">Line Judge 2</label>
+                    <input type="text" id="lineJudge2" placeholder="Name">
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="content">
+            <!-- TEAMS SECTION -->
+            <div class="section">
+                <h2>TEAMS</h2>
+                
+                <div class="teams-grid">
+                    <!-- TEAM A -->
+                    <div class="team-card team-a">
+                        <h3>Team A</h3>
+                        
+                        <div class="form-group">
+                            <label for="teamAName">Team Name</label>
+                            <input type="text" id="teamAName" placeholder="Team A Name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="teamAPlayer1">Player 1</label>
+                            <input type="text" id="teamAPlayer1" placeholder="Player Name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="teamAPlayer2">Player 2</label>
+                            <input type="text" id="teamAPlayer2" placeholder="Player Name">
+                        </div>
+
+                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ddd;">
+                            <h3>Match Details</h3>
+                            
+                            <div class="form-group">
+                                <label>Coin Toss Winner</label>
+                                <div class="radio-group">
+                                    <div class="radio-item">
+                                        <input type="radio" id="coinA" name="coinToss" value="A">
+                                        <label for="coinA">Team A</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" id="coinB" name="coinToss" value="B">
+                                        <label for="coinB">Team B</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Coin Toss Choice</label>
+                                <div class="radio-group">
+                                    <div class="radio-item">
+                                        <input type="radio" id="choiceServe" name="choice" value="Serve">
+                                        <label for="choiceServe">Serve</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" id="choiceReceive" name="choice" value="Receive">
+                                        <label for="choiceReceive">Receive</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" id="choiceEnd" name="choice" value="End">
+                                        <label for="choiceEnd">End</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Starting Server</label>
+                                <div class="radio-group">
+                                    <div class="radio-item">
+                                        <input type="radio" id="serverA" name="startingServer" value="A">
+                                        <label for="serverA">Team A</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" id="serverB" name="startingServer" value="B">
+                                        <label for="serverB">Team B</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TEAM B -->
+                    <div class="team-card team-b">
+                        <h3>Team B</h3>
+                        
+                        <div class="form-group">
+                            <label for="teamBName">Team Name</label>
+                            <input type="text" id="teamBName" placeholder="Team B Name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="teamBPlayer1">Player 1</label>
+                            <input type="text" id="teamBPlayer1" placeholder="Player Name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="teamBPlayer2">Player 2</label>
+                            <input type="text" id="teamBPlayer2" placeholder="Player Name">
+                        </div>
+
+                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ddd;">
+                            <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">
+                                The match details (coin toss, starting server) are set on the left side.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAME SUMMARY SECTION -->
+            <div class="section">
+                <h2>GAME SUMMARY</h2>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Game</th>
+                            <th>Team A Score</th>
+                            <th>Team B Score</th>
+                            <th>Winner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Game 1</strong></td>
+                            <td><input type="number" id="game1A" min="0" max="15" placeholder="0"></td>
+                            <td><input type="number" id="game1B" min="0" max="15" placeholder="0"></td>
+                            <td><input type="text" id="game1Winner" readonly placeholder="Auto-calculated"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Game 2</strong></td>
+                            <td><input type="number" id="game2A" min="0" max="15" placeholder="0"></td>
+                            <td><input type="number" id="game2B" min="0" max="15" placeholder="0"></td>
+                            <td><input type="text" id="game2Winner" readonly placeholder="Auto-calculated"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Game 3</strong></td>
+                            <td><input type="number" id="game3A" min="0" max="15" placeholder="0"></td>
+                            <td><input type="number" id="game3B" min="0" max="15" placeholder="0"></td>
+                            <td><input type="text" id="game3Winner" readonly placeholder="Auto-calculated"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="match-summary">
+                    <h3>MATCH RESULT</h3>
+                    <div class="match-winner" id="matchWinner">Pending Results</div>
+                </div>
+            </div>
+
+            <!-- POINT TRACKING SECTION -->
+            <div class="section">
+                <h2>POINT TRACKING</h2>
+                <p class="info-text">Click on boxes to mark points. Click again to unmark.</p>
+
+                <div class="score-grid" id="scoreGrid">
+                    <!-- Games will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- TIMEOUTS SECTION -->
+            <div class="section">
+                <h2>TIMEOUTS & STOPPAGES</h2>
+
+                <div class="teams-grid">
+                    <div class="team-card team-a">
+                        <h3>Team A Timeouts</h3>
+                        
+                        <div class="checkbox-group" style="flex-direction: column; gap: 15px;">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="timeoutA1Chk">
+                                <label for="timeoutA1Chk">Timeout 1 at</label>
+                                <input type="time" id="timeoutA1Time" style="width: 120px;">
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="timeoutA2Chk">
+                                <label for="timeoutA2Chk">Timeout 2 at</label>
+                                <input type="time" id="timeoutA2Time" style="width: 120px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card team-b">
+                        <h3>Team B Timeouts</h3>
+                        
+                        <div class="checkbox-group" style="flex-direction: column; gap: 15px;">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="timeoutB1Chk">
+                                <label for="timeoutB1Chk">Timeout 1 at</label>
+                                <input type="time" id="timeoutB1Time" style="width: 120px;">
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="timeoutB2Chk">
+                                <label for="timeoutB2Chk">Timeout 2 at</label>
+                                <input type="time" id="timeoutB2Time" style="width: 120px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SERVICE LOG SECTION -->
+            <div class="section">
+                <h2>SERVICE LOG</h2>
+                <p class="info-text">Track each service period. Press Tab to move between cells.</p>
+
+                <table id="serviceLog">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;">#</th>
+                            <th>Team</th>
+                            <th>Server</th>
+                            <th>Side</th>
+                            <th>Start Score</th>
+                            <th>End Score</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows will be generated by JavaScript -->
+                    </tbody>
+                </table>
+
+                <button class="add-row" onclick="addServiceLogRow()">+ Add Service Period</button>
+            </div>
+
+            <!-- WARNINGS/DISCIPLINE SECTION -->
+            <div class="section">
+                <h2>WARNINGS & DISCIPLINE</h2>
+                <p class="info-text">Record any warnings, technical fouls, or faults.</p>
+
+                <table id="disciplineLog">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;">#</th>
+                            <th>Team</th>
+                            <th>Player</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Time</th>
+                            <th style="width: 50px;">Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows will be generated by JavaScript -->
+                    </tbody>
+                </table>
+
+                <button class="add-row" onclick="addDisciplineRow()">+ Add Warning/Discipline</button>
+            </div>
+
+            <!-- SIGN-OFF SECTION -->
+            <div class="section">
+                <h2>SIGN-OFF</h2>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    <div class="form-group">
+                        <label for="refSig">Referee Signature / Name</label>
+                        <input type="text" id="refSig" placeholder="Name or signature">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teamACap">Team A Captain Signature / Name</label>
+                        <input type="text" id="teamACap" placeholder="Name or signature">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teamBCap">Team B Captain Signature / Name</label>
+                        <input type="text" id="teamBCap" placeholder="Name or signature">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="completeTime">Time of Completion</label>
+                        <input type="time" id="completeTime">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="quick-reference">
+                <strong>Quick Reference:</strong><br>
+                SO = Side-out | TO = Timeout | W = Warning | T = Technical Fault | F = Fault | SO/W = Sideline Out/Warning
+            </div>
+
+            <div class="button-group">
+                <button onclick="window.print()" class="secondary">🖨️ Print Scoresheet</button>
+                <button onclick="resetForm()">↻ Reset Form</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize the scoresheet
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeScoreTracking();
+            initializeServiceLog();
+            initializeDisciplineLog();
+            addEventListeners();
+        });
+
+        // SCORE TRACKING INITIALIZATION
+        function initializeScoreTracking() {
+            const scoreGrid = document.getElementById('scoreGrid');
+            scoreGrid.innerHTML = '';
+
+            for (let game = 1; game <= 3; game++) {
+                const gameDiv = document.createElement('div');
+                gameDiv.className = 'game-score-tracker';
+                gameDiv.innerHTML = `
+                    <h4>Game ${game}</h4>
+                    <div class="score-row">
+                        <div class="team-label">Team A</div>
+                        <div class="score-boxes" id="game${game}A-boxes"></div>
+                    </div>
+                    <div class="score-row">
+                        <div class="team-label">Team B</div>
+                        <div class="score-boxes" id="game${game}B-boxes"></div>
+                    </div>
+                `;
+                scoreGrid.appendChild(gameDiv);
+
+                // Create score boxes for Team A
+                const teamABoxes = document.getElementById(`game${game}A-boxes`);
+                for (let i = 0; i <= 13; i++) {
+                    const box = document.createElement('div');
+                    box.className = 'score-box';
+                    box.textContent = i;
+                    box.dataset.game = game;
+                    box.dataset.team = 'A';
+                    box.dataset.score = i;
+                    box.onclick = () => toggleScoreBox(box);
+                    teamABoxes.appendChild(box);
+                }
+
+                // Create score boxes for Team B
+                const teamBBoxes = document.getElementById(`game${game}B-boxes`);
+                for (let i = 0; i <= 13; i++) {
+                    const box = document.createElement('div');
+                    box.className = 'score-box';
+                    box.textContent = i;
+                    box.dataset.game = game;
+                    box.dataset.team = 'B';
+                    box.dataset.score = i;
+                    box.onclick = () => toggleScoreBox(box);
+                    teamBBoxes.appendChild(box);
+                }
+            }
+        }
+
+        // Toggle score box on click
+        function toggleScoreBox(box) {
+            box.classList.toggle('active');
+            if (box.classList.contains('active')) {
+                box.innerHTML = '✓';
+            } else {
+                box.innerHTML = box.dataset.score;
+            }
+        }
+
+        // SERVICE LOG INITIALIZATION
+        function initializeServiceLog() {
+            const tbody = document.getElementById('serviceLog').querySelector('tbody');
+            tbody.innerHTML = '';
+
+            for (let i = 1; i <= 15; i++) {
+                addServiceLogRow(i);
+            }
+        }
+
+        function addServiceLogRow(rowNum = null) {
+            const tbody = document.getElementById('serviceLog').querySelector('tbody');
+            const rowCount = tbody.children.length + 1;
+            const num = rowNum || rowCount;
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>${num}</strong></td>
+                <td>
+                    <select>
+                        <option value="">--</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                    </select>
+                </td>
+                <td>
+                    <select>
+                        <option value="">--</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                    </select>
+                </td>
+                <td>
+                    <select>
+                        <option value="">--</option>
+                        <option value="L">L</option>
+                        <option value="R">R</option>
+                    </select>
+                </td>
+                <td><input type="text" placeholder="e.g., 0-0"></td>
+                <td><input type="text" placeholder="e.g., 5-2"></td>
+                <td><input type="text" placeholder="Notes"></td>
+            `;
+            tbody.appendChild(row);
+        }
+
+        // DISCIPLINE LOG INITIALIZATION
+        function initializeDisciplineLog() {
+            const tbody = document.getElementById('disciplineLog').querySelector('tbody');
+            tbody.innerHTML = '';
+
+            for (let i = 1; i <= 3; i++) {
+                addDisciplineRow(i);
+            }
+        }
+
+        function addDisciplineRow(rowNum = null) {
+            const tbody = document.getElementById('disciplineLog').querySelector('tbody');
+            const rowCount = tbody.children.length + 1;
+            const num = rowNum || rowCount;
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>${num}</strong></td>
+                <td>
+                    <select>
+                        <option value="">--</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                    </select>
+                </td>
+                <td><input type="text" placeholder="Player name"></td>
+                <td>
+                    <select>
+                        <option value="">--</option>
+                        <option value="Warning">Warning</option>
+                        <option value="Technical">Technical Fault</option>
+                        <option value="Fault">Fault</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </td>
+                <td><input type="text" placeholder="Description"></td>
+                <td><input type="time"></td>
+                <td style="text-align: center;">
+                    <button style="padding: 4px 8px; background-color: #d32f2f; font-size: 0.8em;" onclick="this.parentElement.parentElement.remove()">Del</button>
+                </td>
+            `;
+            tbody.appendChild(row);
+        }
+
+        // EVENT LISTENERS FOR AUTO-CALCULATION
+        function addEventListeners() {
+            // Game score inputs
+            const gameInputIds = ['game1A', 'game1B', 'game2A', 'game2B', 'game3A', 'game3B'];
+            gameInputIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('change', calculateWinners);
+                    el.addEventListener('input', calculateWinners);
+                }
+            });
+        }
+
+        // Calculate game and match winners
+        function calculateWinners() {
+            for (let game = 1; game <= 3; game++) {
+                const scoreA = parseInt(document.getElementById(`game${game}A`).value) || 0;
+                const scoreB = parseInt(document.getElementById(`game${game}B`).value) || 0;
+                const winnerField = document.getElementById(`game${game}Winner`);
+
+                let winner = '';
+                if (scoreA > scoreB && scoreA >= 11) {
+                    winner = 'Team A';
+                } else if (scoreB > scoreA && scoreB >= 11) {
+                    winner = 'Team B';
+                } else if (scoreA > 0 || scoreB > 0) {
+                    winner = 'In Progress';
+                }
+
+                winnerField.value = winner;
+            }
+
+            // Calculate match winner
+            const game1Winner = document.getElementById('game1Winner').value;
+            const game2Winner = document.getElementById('game2Winner').value;
+            const game3Winner = document.getElementById('game3Winner').value;
+
+            let matchWinner = 'Pending Results';
+            let teamAWins = (game1Winner === 'Team A' ? 1 : 0) + (game2Winner === 'Team A' ? 1 : 0) + (game3Winner === 'Team A' ? 1 : 0);
+            let teamBWins = (game1Winner === 'Team B' ? 1 : 0) + (game2Winner === 'Team B' ? 1 : 0) + (game3Winner === 'Team B' ? 1 : 0);
+
+            if (teamAWins >= 2 || teamBWins >= 2) {
+                if (teamAWins > teamBWins) {
+                    matchWinner = `TEAM A WINS ${teamAWins}-${teamBWins}`;
+                } else if (teamBWins > teamAWins) {
+                    matchWinner = `TEAM B WINS ${teamBWins}-${teamAWins}`;
+                }
+            }
+
+            document.getElementById('matchWinner').textContent = matchWinner;
+        }
+
+        // Reset entire form
+        function resetForm() {
+            if (confirm('Are you sure you want to reset the entire scoresheet? This cannot be undone.')) {
+                document.querySelectorAll('input[type="text"]').forEach(el => el.value = '');
+                document.querySelectorAll('input[type="number"]').forEach(el => el.value = '');
+                document.querySelectorAll('input[type="date"]').forEach(el => el.value = '');
+                document.querySelectorAll('input[type="time"]').forEach(el => el.value = '');
+                document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
+                document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+                document.querySelectorAll('select').forEach(el => el.value = '');
+                document.querySelectorAll('.score-box').forEach(box => {
+                    box.classList.remove('active');
+                    box.innerHTML = box.dataset.score;
+                });
+
+                initializeScoreTracking();
+                calculateWinners();
+                
+                alert('Scoresheet has been reset.');
+            }
+        }
+
+        // Keyboard navigation for tables
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                // Allow default tab behavior for now
+            }
+        });
+    </script>
+</body>
+</html>
